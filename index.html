@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f6f1" />
+    <meta
+      name="description"
+      content="Baca Al-Qur’an dengan terjemahan, pencarian ayat, bookmark, dan audio murottal."
+    />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <title>Ruang Qur’an - Baca dan dengarkan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            keyframes: {
+              "orb-spin": {
+                "0%": { transform: "rotate(0deg)" },
+                "100%": { transform: "rotate(360deg)" },
+              },
+              "fade-up": {
+                "0%": { opacity: "0", transform: "translateY(8px)" },
+                "100%": { opacity: "1", transform: "translateY(0)" },
+              },
+              "pulse-soft": {
+                "0%, 100%": { opacity: "1" },
+                "50%": { opacity: "0.45" },
+              },
+            },
+            animation: {
+              "orb-spin": "orb-spin 1.1s linear infinite",
+              "fade-up": "fade-up 0.35s ease-out both",
+              "pulse-soft": "pulse-soft 1.4s ease-in-out infinite",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      html.dark { color-scheme: dark; }
+      html, body { background-color: #f7f6f1; }
+      html.dark body { background-color: #0c0a09; }
+      @media print {
+        html, body { background-color: #ffffff !important; }
+        header, nav, footer, .no-print { display: none !important; }
+        #print-area { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
+        #print-area article {
+          break-inside: avoid;
+          page-break-inside: avoid;
+          border: 0 !important;
+          box-shadow: none !important;
+          background: transparent !important;
+          padding-left: 0 !important;
+          padding-right: 0 !important;
+        }
+        #print-area article + article {
+          border-top: 1px solid #e7e5e4 !important;
+          padding-top: 8px !important;
+          margin-top: 8px !important;
+        }
+        @page { margin: 16mm 14mm; }
+      }
+    </style>
+  </head>
+  <body class="bg-[#f7f6f1] text-stone-900 antialiased dark:bg-stone-950 dark:text-stone-100">
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
